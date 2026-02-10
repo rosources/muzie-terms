@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>muzie — Terms of Service</title>
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-main: #f7efe9;
+      --bg-card: #fff7f2;
+      --bg-footer: #efe3db;
+
+      --text-main: #2f2522;
+      --text-muted: #6f5a53;
+
+      --icon-color: #4a332b;
+
+      --shadow-soft: 0 14px 36px rgba(60, 40, 32, 0.14);
+      --beam: rgba(255, 235, 220, 0.55);
+      --btn-bg: #c97a5a;
+      --btn-text: #000;
+    }
+
+    [data-theme="dark"] {
+      --bg-main: #0f0c0e;
+      --bg-card: #1a1417;
+      --bg-footer: #140f12;
+
+      --text-main: #f1eaee;
+      --text-muted: #bfaeb7;
+
+      --icon-color: #f2b4c9;
+
+      --shadow-soft: 0 18px 45px rgba(0,0,0,0.65);
+      --beam: rgba(242, 180, 201, 0.28);
+      --btn-bg: #f2b4c9;
+      --btn-text: #000;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg-main);
+      color: var(--text-main);
+      font-family: "Inter", system-ui, sans-serif;
+      transition: background 0.4s ease, color 0.4s ease;
+    }
+
+    main {
+      max-width: 900px;
+      margin: auto;
+      padding: 4.5rem 1.5rem 6rem;
+    }
+
+    h1 {
+      font-size: 2.2rem;
+      font-weight: 600;
+      margin-bottom: 0.75rem;
+      text-align: center;
+    }
+
+    h2 {
+      font-size: 1.4rem;
+      font-weight: 500;
+      margin-bottom: 1rem;
+    }
+
+    p {
+      line-height: 1.65;
+      color: var(--text-muted);
+    }
+
+    /* Cards for each section */
+    .cards {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border-radius: 22px;
+      padding: 2rem;
+      box-shadow: var(--shadow-soft);
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.35s ease;
+    }
+
+    .card:hover { transform: translateY(-5px); }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: -80%;
+      background: linear-gradient(120deg, transparent 45%, var(--beam) 50%, transparent 55%);
+      transform: translateX(-100%);
+      filter: blur(40px);
+    }
+
+    .card:hover::before {
+      transform: translateX(100%);
+      transition: transform 1.2s ease;
+    }
+
+    /* Back button */
+    .back-btn {
+      display: inline-block;
+      margin-top: 3rem;
+      padding: 0.9rem 1.6rem;
+      background: var(--btn-bg);
+      color: var(--btn-text);
+      font-weight: 600;
+      border-radius: 999px;
+      text-decoration: none;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .back-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 20px rgba(0,0,0,0.15);
+    }
+
+    /* Footer */
+    footer {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--bg-footer);
+      border-radius: 50px;
+      padding: 0.9rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      box-shadow: var(--shadow-soft);
+      transition: transform 0.35s ease, opacity 0.35s ease;
+      z-index: 999;
+    }
+
+    footer.hidden { transform: translateX(-50%) translateY(120%); opacity: 0; }
+
+    .footer-left,
+    .footer-right {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .footer-left p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    .icon-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--icon-color);
+      font-size: 1.25rem;
+      transition: transform 0.25s ease, color 0.3s ease;
+    }
+
+    .icon-btn:hover { transform: scale(1.1); }
+
+    /* Footer peek button */
+    #footerPeek {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--bg-footer);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      box-shadow: var(--shadow-soft);
+      cursor: pointer;
+      z-index: 998;
+      display: none;
+    }
+
+    #footerPeek i {
+      color: var(--icon-color);
+      font-size: 1rem;
+    }
+  </style>
+</head>
+<body>
+
+  <main>
+    <h1>Terms of Service</h1>
+
+    <div class="cards">
+      <div class="card">
+        <h2>1. Acceptance</h2>
+        <p>By using Muzie, you agree to comply with these Terms of Service. If you do not agree, you should not use our services.</p>
+      </div>
+      <div class="card">
+        <h2>2. User Conduct</h2>
+        <p>You agree not to post harmful, offensive, or illegal content. Respect other users and the community atmosphere.</p>
+      </div>
+      <div class="card">
+        <h2>3. Content Ownership</h2>
+        <p>All content you post remains yours, but by posting you grant Muzie permission to display it within the community.</p>
+      </div>
+      <div class="card">
+        <h2>4. Privacy</h2>
+        <p>We respect your privacy and handle your data according to our Privacy Policy.</p>
+      </div>
+      <div class="card">
+        <h2>5. Modifications</h2>
+        <p>Muzie may update these Terms from time to time. Continued use indicates acceptance of changes.</p>
+      </div>
+    </div>
+
+    <a href="https://muziie.netlify.app/" class="back-btn">← Back to Home</a>
+  </main>
+
+  <!-- Footer -->
+  <footer id="footer">
+    <div class="footer-left">
+      <p>© 2026 muzie</p>
+      <a href="https://discord.gg/EmMtmyNpeR" target="_blank" class="icon-btn" aria-label="Discord">
+        <i class="fa-brands fa-discord"></i>
+      </a>
+    </div>
+
+    <div class="footer-right">
+      <button id="themeToggle" class="icon-btn" aria-label="Toggle theme">
+        <i class="fa-solid fa-moon"></i>
+      </button>
+      <button id="footerToggle" class="icon-btn" aria-label="Hide footer">
+        <i class="fa-solid fa-eye-slash"></i>
+      </button>
+    </div>
+  </footer>
+
+  <!-- Footer peek button -->
+  <div id="footerPeek">
+    <i class="fa-solid fa-eye"></i>
+  </div>
+
+  <script>
+    const root = document.documentElement;
+    const themeBtn = document.getElementById("themeToggle");
+    const footerBtn = document.getElementById("footerToggle");
+    const footer = document.getElementById("footer");
+    const footerPeek = document.getElementById("footerPeek");
+
+    // Theme toggle
+    themeBtn.onclick = () => {
+      const isDark = root.dataset.theme === "dark";
+      root.dataset.theme = isDark ? "light" : "dark";
+      themeBtn.querySelector("i").className = isDark ? "fa-solid fa-moon" : "fa-solid fa-sun";
+    };
+
+    // Hide / show footer
+    footerBtn.onclick = () => {
+      footer.classList.toggle("hidden");
+      const icon = footerBtn.querySelector("i");
+      const isHidden = footer.classList.contains("hidden");
+      icon.className = isHidden ? "fa-solid fa-eye" : "fa-solid fa-eye-slash";
+      footerPeek.style.display = isHidden ? "flex" : "none";
+    };
+
+    // Click peek to show footer
+    footerPeek.onclick = () => {
+      footer.classList.remove("hidden");
+      footerPeek.style.display = "none";
+      footerBtn.querySelector("i").className = "fa-solid fa-eye-slash";
+    };
+  </script>
+
+</body>
+</html>
